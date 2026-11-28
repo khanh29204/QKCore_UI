@@ -18,14 +18,15 @@ export interface SwitchProps {
   onValueChange: (value: boolean) => void;
   onColor?: string;
   offColor?: string;
+  thumbColor?: string;
   disabled?: boolean;
 }
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
-const TRACK_W = 50;
-const TRACK_H = 28;
-const THUMB_SIZE = 22;
+const TRACK_W = 52;
+const TRACK_H = 32;
+const THUMB_SIZE = 24;
 const THUMB_PADDING = (TRACK_H - THUMB_SIZE) / 2;
 const THUMB_ON = TRACK_W - THUMB_SIZE - THUMB_PADDING;
 const THUMB_OFF = THUMB_PADDING;
@@ -39,6 +40,7 @@ const Switch: React.FC<SwitchProps> = ({
   onValueChange,
   onColor,
   offColor,
+  thumbColor,
   disabled = false,
 }) => {
   const theme = useQKTheme();
@@ -78,7 +80,13 @@ const Switch: React.FC<SwitchProps> = ({
       style={disabled ? styles.opacity_disabled : styles.opacity_enabled}
     >
       <Animated.View style={[styles.track, trackStyle]}>
-        <Animated.View style={[styles.thumb, thumbStyle]} />
+        <Animated.View
+          style={[
+            styles.thumb,
+            { backgroundColor: thumbColor ?? theme.onPrimaryColor },
+            thumbStyle,
+          ]}
+        />
       </Animated.View>
     </Pressable>
   );
@@ -96,14 +104,8 @@ const styles = StyleSheet.create({
     opacity: 1,
   },
   thumb: {
-    backgroundColor: "#fff",
     borderRadius: THUMB_SIZE / 2,
-    elevation: 3,
     height: THUMB_SIZE,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 3,
   },
   track: {
     borderRadius: TRACK_H / 2,

@@ -29,7 +29,7 @@ import { radiusStyle } from "../../styles/radius.style";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-export type ButtonVariant = "solid" | "outline" | "ghost";
+export type ButtonVariant = "solid" | "tonal" | "danger" | "outline" | "ghost";
 
 export interface ButtonProps extends TouchableOpacityProps {
   label?: string;
@@ -72,6 +72,7 @@ const Button: React.FC<ButtonProps> = ({
   const { hapticFeedback } = useHaptic();
   const resolvedPrimaryColor = primaryColor ?? theme.primaryColor;
   const resolvedOnPrimaryColor = onPrimaryColor ?? theme.onPrimaryColor;
+  const dangerColor = theme.dangerColor ?? "#ff6b78";
 
   const isDisabled = props.disabled || loading;
   const scale = useSharedValue(1);
@@ -82,6 +83,14 @@ const Button: React.FC<ButtonProps> = ({
     switch (variant) {
       case "solid":
         return { backgroundColor: backgroundColor ?? resolvedPrimaryColor };
+      case "tonal":
+        return {
+          backgroundColor:
+            backgroundColor ?? theme.surfaceColor ?? theme.backgroundColor,
+        };
+      case "danger":
+        // 16% alpha: dangerColor phải là hex 6 ký tự
+        return { backgroundColor: backgroundColor ?? `${dangerColor}29` };
       case "outline":
         return {
           backgroundColor: "transparent",
@@ -98,6 +107,10 @@ const Button: React.FC<ButtonProps> = ({
     switch (variant) {
       case "solid":
         return resolvedOnPrimaryColor;
+      case "tonal":
+        return theme.textColor;
+      case "danger":
+        return dangerColor;
       case "outline":
       case "ghost":
         return backgroundColor ?? resolvedPrimaryColor;
@@ -194,7 +207,7 @@ const Button: React.FC<ButtonProps> = ({
 
 const styles = StyleSheet.create({
   base: {
-    minHeight: 46,
+    minHeight: 48,
     minWidth: 80,
   },
   disabled: {

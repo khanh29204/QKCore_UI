@@ -15,9 +15,9 @@ type CardProps = CustomViewProps & {
 };
 
 const Card: React.FC<CardProps> = ({
-  enableShadow = true,
+  enableShadow = false,
   backgroundColor,
-  borderRadius = 20,
+  borderRadius = 16,
   ...props
 }) => {
   return (

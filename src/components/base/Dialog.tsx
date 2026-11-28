@@ -394,13 +394,8 @@ const Dialog: React.FC<DialogProps> = ({
 
 const styles = StyleSheet.create({
   dialog: {
-    borderRadius: 16,
-    elevation: 8,
+    borderRadius: 28,
     overflow: "hidden",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: -2 },
-    shadowOpacity: 0.12,
-    shadowRadius: 12,
   },
 });
 

@@ -55,7 +55,7 @@ An interactive button with a scale-down animation on press and native haptic int
 **Props:**
 
 - `label` (`string`): Text displayed.
-- `variant` (`'solid' | 'outline' | 'ghost'`): Button style variant.
+- `variant` (`'solid' | 'tonal' | 'danger' | 'outline' | 'ghost'`): Button style variant. `tonal` uses theme `surfaceColor`; `danger` uses theme `dangerColor` at 16% alpha (6-digit hex).
 - `loading` (`boolean`): Shows an `ActivityIndicator` and disables the button.
 - `primaryColor` (`string`): Used as the background for `solid`, and border/text for `outline`/`ghost`.
 - `onPrimaryColor` (`string`): Text color for `solid` variant.
@@ -118,6 +118,7 @@ An animated boolean toggle switch.
 - `value` (`boolean`): Current state.
 - `onValueChange` (`(value: boolean) => void`): Callback.
 - `onColor` / `offColor` (`string`): Track colors.
+- `thumbColor` (`string`): Thumb color. Default is theme `onPrimaryColor`.
 - `disabled` (`boolean`).
 
 ---

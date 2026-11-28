@@ -8,6 +8,9 @@ export interface QKTheme {
   inactiveColor: string;
   backgroundColor: string;
   textColor: string;
+  // Nền tonal (nút/thẻ phụ) và màu danger; thiếu thì Button tonal/danger dùng fallback
+  surfaceColor?: string;
+  dangerColor?: string;
   fontFamily?: string;
 }
 

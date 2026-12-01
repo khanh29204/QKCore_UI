@@ -119,8 +119,6 @@ An animated boolean toggle switch.
 - `value` (`boolean`): Current state.
 - `onValueChange` (`(value: boolean) => void`): Callback.
 - `onColor` / `offColor` (`string`): Track colors.
-- `thumbColor` (`string`): Thumb color. Default is theme `onPrimaryColor`.
-- `accessibilityLabel` (`string`): Screen-reader label. Exposed with `switch` role and checked state; touch area is 48dp.
 - `disabled` (`boolean`).
 
 ---

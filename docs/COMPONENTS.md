@@ -20,8 +20,9 @@ A highly animated text input supporting floating labels, multi-variant borders, 
 - `primaryColor` (`string`): Fallback active color.
 - `backgroundColor` (`string`): Background color of the floating label to match your app's background.
 - `fillColor` (`string`): Background color for the `filled` variant.
-- `iconCancelSource` (`any`): Image source for the clear (X) icon (only appears when text exists).
-- `iconEyeSource` / `iconEyeHideSource` (`any`): Image sources for the password visibility toggle (used if `secureTextEntry` is true).
+- `iconCancelSource` (`any`): Optional image source for the clear (X) icon (only appears when text exists). Omit to use the built-in SVG icon (`ClearIcon`).
+- `iconEyeSource` / `iconEyeHideSource` (`any`): Optional image sources for the password visibility toggle (used if `secureTextEntry` is true). Omit to use built-in `EyeIcon` / `EyeOffIcon` (shown = secure, tap to reveal).
+- `value` changes from the parent are synced into the input.
 - `onFocus` (`(focus: boolean) => void`): Callback triggered on focus state changes.
 - Inherits all standard `TextInputProps` (e.g. `onChangeText`, `value`, `secureTextEntry`).
 

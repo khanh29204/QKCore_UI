@@ -22,6 +22,8 @@ export { default as Image } from "./components/base/Image";
 export * from "./components/base/InputView";
 export { default as InputView } from "./components/base/InputView";
 
+export * from "./components/base/InputIcons";
+
 export * from "./components/base/Progressbar";
 
 export * from "./components/base/Radio";

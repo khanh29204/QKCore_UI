@@ -1,4 +1,10 @@
-import React, { forwardRef, useCallback, useMemo, useState } from "react";
+import React, {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 
 import {
   Pressable,
@@ -17,6 +23,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import Icon from "./Icon";
+import { ClearIcon, EyeIcon, EyeOffIcon } from "./InputIcons";
 import { baseStyle } from "../../styles/base.style";
 import { paddingStyle } from "../../styles/padding.style";
 import { borderStyle, radiusStyle } from "../../styles/radius.style";
@@ -41,6 +48,7 @@ export interface InputViewProps extends Omit<TextInputProps, "onFocus"> {
   onFocus?: (focus: boolean) => void;
   primaryColor?: string;
   backgroundColor?: string;
+  /** Icon tùy biến; bỏ trống thì dùng icon SVG có sẵn của thư viện */
   iconCancelSource?: any;
   iconEyeSource?: any;
   iconEyeHideSource?: any;
@@ -96,6 +104,12 @@ const InputView = forwardRef<TextInput, InputViewProps>(
     const isPassword = secureTextEntry === true;
     const hasText = text.length > 0;
     const isFloating = isFocused || hasText;
+
+    // Đồng bộ khi cha đổi `value` (reset form, điền sẵn...)
+    useEffect(() => {
+      if (value !== undefined && value !== text) setText(value);
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [value]);
 
     const floatAnim = useSharedValue(isFloating ? 1 : 0);
     const focusAnim = useSharedValue(0);
@@ -222,13 +236,19 @@ const InputView = forwardRef<TextInput, InputViewProps>(
             key="clear"
             onPress={handleClear}
             style={styles.iconBtn}
-            hitSlop={8}
+            hitSlop={6}
+            accessibilityRole="button"
+            accessibilityLabel="Clear text"
           >
-            <Icon
-              source={iconCancelSource}
-              size={18}
-              tintColor={resolvedIdleColor}
-            />
+            {iconCancelSource ? (
+              <Icon
+                source={iconCancelSource}
+                size={20}
+                tintColor={resolvedIdleColor}
+              />
+            ) : (
+              <ClearIcon color={resolvedIdleColor} />
+            )}
           </Pressable>,
         );
       }
@@ -239,13 +259,21 @@ const InputView = forwardRef<TextInput, InputViewProps>(
             key="eye"
             onPress={() => setIsSecure((prev) => !prev)}
             style={styles.iconBtn}
-            hitSlop={8}
+            hitSlop={6}
+            accessibilityRole="button"
+            accessibilityLabel={isSecure ? "Show password" : "Hide password"}
           >
-            <Icon
-              source={isSecure ? iconEyeSource : iconEyeHideSource}
-              size={18}
-              tintColor={resolvedIdleColor}
-            />
+            {iconEyeSource || iconEyeHideSource ? (
+              <Icon
+                source={isSecure ? iconEyeSource : iconEyeHideSource}
+                size={20}
+                tintColor={resolvedIdleColor}
+              />
+            ) : isSecure ? (
+              <EyeIcon color={resolvedIdleColor} />
+            ) : (
+              <EyeOffIcon color={resolvedIdleColor} />
+            )}
           </Pressable>,
         );
       }
@@ -342,7 +370,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   iconBtn: {
-    padding: 4,
+    padding: 8,
   },
   input: {
     flex: 1,
@@ -377,8 +405,8 @@ const styles = StyleSheet.create({
   rightIcons: {
     alignItems: "center",
     flexDirection: "row",
-    gap: 4,
     marginLeft: 4,
+    marginRight: -8,
   },
   underlineContainer: {
     borderBottomWidth: 1,

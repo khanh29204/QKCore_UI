@@ -42,7 +42,7 @@ export interface InputViewProps extends Omit<TextInputProps, "onFocus"> {
   idleColor?: string;
   /** Màu text */
   textColor?: string;
-  /** Màu nền (chỉ dùng cho filled) */
+  /** Màu nền (chỉ dùng cho filled); mặc định theme.surfaceColor */
   fillColor?: string;
   containerStyle?: ViewStyle;
   onFocus?: (focus: boolean) => void;
@@ -74,7 +74,7 @@ const InputView = forwardRef<TextInput, InputViewProps>(
       activeColor,
       idleColor,
       textColor,
-      fillColor = "transparent",
+      fillColor,
       containerStyle,
       secureTextEntry,
       onFocus,
@@ -94,6 +94,7 @@ const InputView = forwardRef<TextInput, InputViewProps>(
     const resolvedBackgroundColor = backgroundColor ?? theme.backgroundColor;
     const resolvedTextColor = textColor ?? theme.textColor;
     const resolvedIdleColor = idleColor ?? theme.inactiveColor;
+    const resolvedFillColor = fillColor ?? theme.surfaceColor ?? "transparent";
     const resolvedActiveColor =
       activeColor ?? theme.activeColor ?? resolvedPrimaryColor;
 
@@ -104,6 +105,8 @@ const InputView = forwardRef<TextInput, InputViewProps>(
     const isPassword = secureTextEntry === true;
     const hasText = text.length > 0;
     const isFloating = isFocused || hasText;
+    const isFilled = variant === "filled";
+    const hasLabel = !!(label || props.placeholder);
 
     // Đồng bộ khi cha đổi `value` (reset form, điền sẵn...)
     useEffect(() => {
@@ -169,27 +172,43 @@ const InputView = forwardRef<TextInput, InputViewProps>(
 
     // ── Animated styles ────────────────────────────────────────────────────
 
-    const labelStyle = useAnimatedStyle(() => ({
-      fontSize: interpolate(
-        floatAnim.get(),
-        [0, 1],
-        [LABEL_IDLE_SIZE, LABEL_FLOAT_SIZE],
-      ),
-      transform: [
-        {
-          translateY: interpolate(
-            floatAnim.get(),
-            [0, 1],
-            [LABEL_IDLE_Y, LABEL_FLOAT_Y],
-          ),
-        },
-      ],
-      color: interpolateColor(
+    const labelStyle = useAnimatedStyle(() => {
+      const color = interpolateColor(
         focusAnim.get(),
         [0, 1],
         [resolvedIdleColor, resolvedActiveColor],
-      ),
-    }));
+      );
+
+      // filled: label thu nhỏ và nằm trong ô, phía trên text
+      if (isFilled) {
+        return {
+          color,
+          fontSize: interpolate(floatAnim.get(), [0, 1], [16, 12]),
+          lineHeight: interpolate(floatAnim.get(), [0, 1], [24, 16]),
+          transform: [
+            { translateY: interpolate(floatAnim.get(), [0, 1], [8, 0]) },
+          ],
+        };
+      }
+
+      return {
+        fontSize: interpolate(
+          floatAnim.get(),
+          [0, 1],
+          [LABEL_IDLE_SIZE, LABEL_FLOAT_SIZE],
+        ),
+        transform: [
+          {
+            translateY: interpolate(
+              floatAnim.get(),
+              [0, 1],
+              [LABEL_IDLE_Y, LABEL_FLOAT_Y],
+            ),
+          },
+        ],
+        color,
+      };
+    });
 
     const borderAnimStyle = useAnimatedStyle(() => {
       const borderColor = interpolateColor(
@@ -197,6 +216,17 @@ const InputView = forwardRef<TextInput, InputViewProps>(
         [0, 1],
         [resolvedIdleColor, resolvedActiveColor],
       );
+
+      // filled: viền cùng màu nền khi idle (không thấy), hiện màu active khi focus
+      if (isFilled) {
+        return {
+          borderColor: interpolateColor(
+            focusAnim.get(),
+            [0, 1],
+            [resolvedFillColor, resolvedActiveColor],
+          ),
+        };
+      }
 
       if (variant === "outlined") {
         return {
@@ -219,11 +249,14 @@ const InputView = forwardRef<TextInput, InputViewProps>(
     const variantContainerStyle = useMemo(() => {
       const style = {
         outlined: styles.outlinedContainer,
-        filled: { ...styles.filledContainer, backgroundColor: fillColor },
+        filled: {
+          ...styles.filledContainer,
+          backgroundColor: resolvedFillColor,
+        },
         underline: styles.underlineContainer,
       };
       return style;
-    }, [fillColor]);
+    }, [resolvedFillColor]);
 
     // ── Icons ──────────────────────────────────────────────────────────────
 
@@ -295,7 +328,7 @@ const InputView = forwardRef<TextInput, InputViewProps>(
 
     return (
       <View style={[styles.wrapper, containerStyle]}>
-        <Pressable onPress={focusInput} style={paddingStyle.v[10]}>
+        <Pressable onPress={focusInput} style={!isFilled && paddingStyle.v[10]}>
           <Animated.View
             style={[
               styles.container,
@@ -303,24 +336,28 @@ const InputView = forwardRef<TextInput, InputViewProps>(
               borderAnimStyle,
             ]}
           >
-            {(label || props.placeholder) && (
+            {hasLabel && (
               <>
                 {variant === "outlined" && (
                   <Animated.View style={[styles.notch, notchStyle]} />
                 )}
                 <Animated.Text
-                  style={[
-                    styles.label,
-                    baseStyle.center,
-                    labelStyle,
-                    radiusStyle[8],
-                    (hasText || isFocused) && {
-                      backgroundColor: resolvedBackgroundColor,
-                    },
-                    (isFocused || hasText) && borderStyle.s1,
-                    hasText && { borderColor: resolvedIdleColor },
-                    isFocused && { borderColor: resolvedPrimaryColor },
-                  ]}
+                  style={
+                    isFilled
+                      ? [styles.label, styles.filledLabel, labelStyle]
+                      : [
+                          styles.label,
+                          baseStyle.center,
+                          labelStyle,
+                          radiusStyle[8],
+                          (hasText || isFocused) && {
+                            backgroundColor: resolvedBackgroundColor,
+                          },
+                          (isFocused || hasText) && borderStyle.s1,
+                          hasText && { borderColor: resolvedIdleColor },
+                          isFocused && { borderColor: resolvedPrimaryColor },
+                        ]
+                  }
                   numberOfLines={1}
                 >
                   {label || props.placeholder}
@@ -334,6 +371,8 @@ const InputView = forwardRef<TextInput, InputViewProps>(
                 style={[
                   { fontFamily: theme.fontFamily },
                   styles.input,
+                  isFilled && styles.filledInput,
+                  isFilled && hasLabel && styles.filledInputLabeled,
                   { color: resolvedTextColor },
                 ]}
                 onFocus={handleFocus}
@@ -365,9 +404,24 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     position: "relative",
   },
+  // cao 56, bo 16, viền 2 (trong suốt khi idle) + padding 14 => lề 16 như thiết kế
   filledContainer: {
-    borderBottomWidth: 1,
-    borderRadius: 10,
+    borderRadius: 16,
+    borderWidth: 2,
+    minHeight: 56,
+    paddingVertical: 0,
+  },
+  filledInput: {
+    fontSize: 16,
+  },
+  // chừa 16 phía trên cho label nhỏ: label 16 + text 24 = 40, căn giữa ô
+  filledInputLabeled: {
+    marginTop: 16,
+  },
+  filledLabel: {
+    left: 14,
+    paddingHorizontal: 0,
+    top: 6,
   },
   iconBtn: {
     padding: 8,

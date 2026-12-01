@@ -12,14 +12,14 @@ Một input nhập chữ hỗ trợ animation rất mượt với nhãn nổi (f
 
 **Props:**
 
-- `variant` (`'outlined' | 'filled' | 'underline'`): Kiểu dáng của ô nhập liệu. Mặc định là `outlined`.
+- `variant` (`'outlined' | 'filled' | 'underline'`): Kiểu dáng của ô nhập liệu. Mặc định là `outlined`. `filled` là ô phẳng (cao tối thiểu 56, bo 16, không viền khi idle, viền 2px màu `activeColor` khi focus); nhãn thu nhỏ và nằm **bên trong** ô, phía trên chữ (không có notch, không dùng `backgroundColor`). `outlined` và `underline` giữ nguyên.
 - `label` (`string`): Văn bản sẽ nổi lên trên khi input được focus hoặc khi có chữ.
 - `activeColor` (`string`): Màu của nhãn và viền khi đang focus. Sẽ ghi đè `primaryColor`.
 - `idleColor` (`string`): Màu của nhãn và viền khi không focus. Mặc định là `#999`.
 - `textColor` (`string`): Màu của chữ được nhập vào. Mặc định là `#000000`.
 - `primaryColor` (`string`): Màu active dự phòng nếu không truyền `activeColor`.
 - `backgroundColor` (`string`): Màu nền của nhãn nổi, dùng để đè lên đường viền (nên set trùng với màu nền của app).
-- `fillColor` (`string`): Màu nền cho biến thể `filled`.
+- `fillColor` (`string`): Màu nền cho biến thể `filled`. Mặc định là `surfaceColor` của theme, nếu không có thì `transparent`.
 - `iconCancelSource` (`any`): Source hình ảnh cho icon xóa (dấu X) (chỉ hiện khi có chữ).
 - `iconEyeSource` / `iconEyeHideSource` (`any`): Source hình ảnh cho icon ẩn/hiện mật khẩu (dùng khi `secureTextEntry` là true).
 - `onFocus` (`(focus: boolean) => void`): Hàm gọi lại khi trạng thái focus thay đổi.

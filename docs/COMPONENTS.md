@@ -12,14 +12,14 @@ A highly animated text input supporting floating labels, multi-variant borders, 
 
 **Props:**
 
-- `variant` (`'outlined' | 'filled' | 'underline'`): Determines the container style. Default is `outlined`.
+- `variant` (`'outlined' | 'filled' | 'underline'`): Determines the container style. Default is `outlined`. `filled` is a flat field (min height 56, radius 16, no border when idle, 2px `activeColor` border on focus); its label shrinks and sits **inside** the field above the text (no notch, `backgroundColor` unused). `outlined` and `underline` are unchanged.
 - `label` (`string`): The text that floats to the top when focused or when text is entered.
 - `activeColor` (`string`): Color of the label and border when focused. Overrides `primaryColor`.
 - `idleColor` (`string`): Color of the label and border when unfocused. Default is `#999`.
 - `textColor` (`string`): Color of the entered text. Default is `#000000`.
 - `primaryColor` (`string`): Fallback active color.
 - `backgroundColor` (`string`): Background color of the floating label to match your app's background.
-- `fillColor` (`string`): Background color for the `filled` variant.
+- `fillColor` (`string`): Background color for the `filled` variant. Default is theme `surfaceColor`, else `transparent`.
 - `iconCancelSource` (`any`): Optional image source for the clear (X) icon (only appears when text exists). Omit to use the built-in SVG icon (`ClearIcon`).
 - `iconEyeSource` / `iconEyeHideSource` (`any`): Optional image sources for the password visibility toggle (used if `secureTextEntry` is true). Omit to use built-in `EyeIcon` / `EyeOffIcon` (shown = secure, tap to reveal).
 - `value` changes from the parent are synced into the input.

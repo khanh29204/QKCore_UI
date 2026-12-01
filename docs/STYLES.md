@@ -129,9 +129,9 @@ Text styling utilities defining standard font sizes, weights, and line heights.
 - `typographyStyle.h2`: `{ fontSize: 24, fontWeight: '700' }`
 - `typographyStyle.h3`: `{ fontSize: 20, fontWeight: '600' }`
 - `typographyStyle.h4`: `{ fontSize: 18, fontWeight: '600' }`
-- `typographyStyle.bodyLarge`: `{ fontSize: 17, fontWeight: '400' }`
-- `typographyStyle.body`: `{ fontSize: 15, fontWeight: '400' }`
-- `typographyStyle.bodyLight`: `{ fontSize: 15, fontWeight: '300' }`
+- `typographyStyle.bodyLarge`: `{ fontSize: 18, fontWeight: '400', lineHeight: 26 }`
+- `typographyStyle.body`: `{ fontSize: 16, fontWeight: '400', lineHeight: 24 }`
+- `typographyStyle.bodyLight`: `{ fontSize: 16, fontWeight: '300', lineHeight: 24 }`
 - `typographyStyle.bodySmall`: `{ fontSize: 13, fontWeight: '400' }`
 - `typographyStyle.label`: `{ fontSize: 14, fontWeight: '500' }`
 - `typographyStyle.caption`: `{ fontSize: 12, fontWeight: '400' }`

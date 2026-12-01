@@ -2,20 +2,20 @@ import { StyleSheet } from "react-native";
 
 const Typography = StyleSheet.create({
   body: {
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: "400",
-    lineHeight: 22,
+    lineHeight: 24,
   },
 
   bodyLarge: {
-    fontSize: 17,
+    fontSize: 18,
     fontWeight: "400",
     lineHeight: 26,
   },
   bodyLight: {
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: "300",
-    lineHeight: 22,
+    lineHeight: 24,
   },
 
   bodySmall: {

@@ -20,6 +20,7 @@ export interface SwitchProps {
   offColor?: string;
   thumbColor?: string;
   disabled?: boolean;
+  accessibilityLabel?: string;
 }
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -42,6 +43,7 @@ const Switch: React.FC<SwitchProps> = ({
   offColor,
   thumbColor,
   disabled = false,
+  accessibilityLabel,
 }) => {
   const theme = useQKTheme();
   const resolvedOnColor = onColor ?? theme.activeColor;
@@ -67,8 +69,6 @@ const Switch: React.FC<SwitchProps> = ({
         translateX: interpolate(progress.value, [0, 1], [THUMB_OFF, THUMB_ON]),
       },
     ],
-    // Thumb nhỏ lại khi đang kéo — pill effect
-    width: THUMB_SIZE,
   }));
 
   return (
@@ -77,6 +77,11 @@ const Switch: React.FC<SwitchProps> = ({
         if (!disabled) onValueChange(!value);
       }}
       disabled={disabled}
+      accessibilityRole="switch"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={{ checked: value, disabled }}
+      // Track cao 32, cộng hitSlop để vùng chạm đạt 48
+      hitSlop={8}
       style={disabled ? styles.opacity_disabled : styles.opacity_enabled}
     >
       <Animated.View style={[styles.track, trackStyle]}>

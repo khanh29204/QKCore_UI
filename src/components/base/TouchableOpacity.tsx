@@ -31,14 +31,12 @@ type Props = TouchableOpacityProps & {
   width?: DimensionValue;
   height?: DimensionValue;
   disableHaptic?: boolean;
-  disableScale?: boolean;
 };
 
 const TouchableOpacity: React.FC<Props> = ({
   children,
   center = false,
   disableHaptic = false,
-  disableScale = false,
   ...props
 }) => {
   const isDisabled = props.disabled;
@@ -51,7 +49,7 @@ const TouchableOpacity: React.FC<Props> = ({
 
   const handlePressIn = (event: GestureResponderEvent) => {
     if (isDisabled) return;
-    if (!disableScale) scale.set(withTiming(0.94, PRESS_IN_CONFIG));
+    scale.set(withTiming(0.94, PRESS_IN_CONFIG));
     props?.onPressIn?.(event);
   };
 

@@ -154,7 +154,6 @@ Một phiên bản `TouchableOpacity` tùy biến, cung cấp hiệu ứng thu n
 **Props:**
 
 - `disableHaptic` (`boolean`): Tắt rung `impactLight` khi chạm.
-- `disableScale` (`boolean`): Tắt hiệu ứng thu nhỏ khi nhấn (Mặc định `false`).
 - `center` (`boolean`): Tự động set `alignItems: 'center'` và `justifyContent: 'center'`.
 - Kế thừa `TouchableOpacityProps`.
 

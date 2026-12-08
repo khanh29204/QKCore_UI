@@ -155,7 +155,6 @@ A custom touchable wrapper that provides a subtle scale animation on press and i
 **Props:**
 
 - `disableHaptic` (`boolean`): Disables `impactLight` on tap.
-- `disableScale` (`boolean`): Disables the scale-down animation on press (Default `false`).
 - `center` (`boolean`): Automatically applies `alignItems: 'center'` and `justifyContent: 'center'`.
 - Inherits `TouchableOpacityProps`.
 

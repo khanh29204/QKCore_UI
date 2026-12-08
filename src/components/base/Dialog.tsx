@@ -1,5 +1,7 @@
 import React, {
+  createContext,
   useCallback,
+  useContext,
   useEffect,
   useMemo,
   useRef,
@@ -39,6 +41,7 @@ export interface DialogProps {
   onDismiss: () => void;
   position?: DialogPosition;
   disableDrag?: boolean;
+  dragHandleOnly?: boolean;
   disableAnimation?: boolean;
   dismissThreshold?: number;
   dismissVelocity?: number;
@@ -49,6 +52,22 @@ export interface DialogProps {
   hapticType?: QKHapticType;
   disableHaptic?: boolean;
 }
+
+type DragGesture = ReturnType<typeof Gesture.Pan>;
+
+const DialogDragContext = createContext<DragGesture | null>(null);
+
+// Bọc vùng được phép kéo khi Dialog bật dragHandleOnly; ngoài Dialog thì render nguyên children.
+export const DialogDragHandle: React.FC<{ children: React.ReactElement }> = ({
+  children,
+}) => {
+  const gesture = useContext(DialogDragContext);
+  return gesture ? (
+    <GestureDetector gesture={gesture}>{children}</GestureDetector>
+  ) : (
+    children
+  );
+};
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -117,6 +136,7 @@ const Dialog: React.FC<DialogProps> = ({
   onDismiss,
   position = "bottom",
   disableDrag = false,
+  dragHandleOnly = false,
   disableAnimation = false,
   dismissThreshold = 0.3,
   dismissVelocity = 800,
@@ -343,6 +363,20 @@ const Dialog: React.FC<DialogProps> = ({
     };
   });
 
+  const dialogView = (
+    <Animated.View
+      style={[styles.dialog, contentStyle, dialogStyle]}
+      onLayout={(e: any) => {
+        dialogWidth.set(e.nativeEvent.layout.width);
+        dialogHeight.set(e.nativeEvent.layout.height);
+      }}
+    >
+      <DialogDragContext.Provider value={dragHandleOnly ? panGesture : null}>
+        {children}
+      </DialogDragContext.Provider>
+    </Animated.View>
+  );
+
   // ── Render ─────────────────────────────────────────────────────────────────
 
   return (
@@ -375,17 +409,11 @@ const Dialog: React.FC<DialogProps> = ({
           style={getContainerStyle(position)}
           pointerEvents="box-none"
         >
-          <GestureDetector gesture={panGesture}>
-            <Animated.View
-              style={[styles.dialog, contentStyle, dialogStyle]}
-              onLayout={(e: any) => {
-                dialogWidth.set(e.nativeEvent.layout.width);
-                dialogHeight.set(e.nativeEvent.layout.height);
-              }}
-            >
-              {children}
-            </Animated.View>
-          </GestureDetector>
+          {dragHandleOnly ? (
+            dialogView
+          ) : (
+            <GestureDetector gesture={panGesture}>{dialogView}</GestureDetector>
+          )}
         </Animated.View>
       </GestureHandlerRootView>
     </Modal>
